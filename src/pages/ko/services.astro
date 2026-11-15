@@ -1,0 +1,34 @@
+---
+import Layout from '../../layouts/KoLayout.astro';
+import T from '../../components/T.astro';
+import Icon from '../../components/Icon.astro';
+import services from '../../data/services.json';
+---
+<Layout title="사업영역" active="services"
+  sub={{ crumb: '사업영역', title: '사업<b>영역</b>', lead: '초기 창업기업의 발굴부터 투자 연결까지, 단계별로 필요한 지원을 이어서 제공합니다.' }}
+  lnb={services.map((s) => [s.titleKo, s.id])}>
+  <div class="sub-sec"><div class="wrap">
+    {services.map((s) => (
+      <div class="svc" id={s.id}>
+        <div><Icon name={s.icon} /><h3>{s.titleKo}</h3><div class="en">{s.titleEn}</div></div>
+        <div>
+          <p class="desc">{s.summaryKo}</p>
+          <div class="box">
+            <div><h5>대상</h5><T tag="p" v={s.target} /></div>
+            <div><h5>제공 내용</h5><ul>{s.items.map((it) => <T tag="li" v={it} />)}</ul></div>
+            <div><h5>진행 방식</h5><T tag="p" v={s.process} /></div>
+          </div>
+          {s.proofTitle && (
+            <div style="margin-top:28px"><h5 style="font-size:14px;color:var(--slate)">{s.proofTitle}</h5>
+              <div class="proof">{s.proofImages.map((img, i) => <div class="doc">{img ? <img src={img} alt={`${s.proofTitle} ${i + 1}`} /> : `등록증 이미지 ${i + 1}`}</div>)}</div></div>
+          )}
+        </div>
+      </div>
+    ))}
+  </div></div>
+  <div class="wrap" style="padding-bottom:96px">
+    <div class="band"><div class="ghost" aria-hidden="true"></div>
+      <div><h2>어떤 지원이 맞는지 <b>먼저 상담</b>해 보세요</h2><p>현재 단계와 고민을 알려주시면 맞는 프로그램을 안내해 드립니다.</p></div>
+      <div class="cta"><a href="/ko/contact/" class="btn btn-navy">상담 신청</a></div></div>
+  </div>
+</Layout>

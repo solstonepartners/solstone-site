@@ -1,0 +1,116 @@
+---
+import Layout from '../../layouts/KoLayout.astro';
+import T from '../../components/T.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import services from '../../data/services.json';
+import portfolio from '../../data/portfolio.json';
+import partners from '../../data/partners.json';
+import ann from '../../data/announcements.json';
+import demoday from '../../data/demoday.json';
+import { rich, dday } from '../../lib/fmt.js';
+
+const posts = Object.values(import.meta.glob('../../content/news/*.md', { eager: true }))
+  .map((p) => ({ ...p.frontmatter, slug: p.file.split('/').pop().replace(/\.md$/, '') }))
+  .sort((a, b) => String(b.date).localeCompare(String(a.date)));
+const featured = portfolio.filter((p) => p.featured).slice(0, 6);
+const openAnn = ann.items.filter((a) => (dday(a.end) ?? 0) >= 0).slice(0, 4);
+const latestDemo = demoday[0];
+const fmtDate = (d) => String(d).slice(0, 10).replaceAll('-', '.');
+---
+<Layout active="">
+  <section class="hero" style="padding-bottom:0">
+    <div class="ghost" aria-hidden="true"></div>
+    <div class="wrap" style="position:relative">
+      <div class="eyebrow"><span class="dash"></span>Accelerating · Advisory · Education</div>
+      <h1 set:html={rich(site.heroTitleKo)} />
+      <p class="sub">{site.heroSubKo}</p>
+      <div class="cta">
+        <a href="/ko/about/" class="btn btn-navy">회사 소개</a>
+        <a href="/ko/contact/" class="btn btn-line">상담 · 지원 신청</a>
+      </div>
+      <div class="tag">INVEST · ACCELERATE · GROW TOGETHER</div>
+      <div class="stats">
+        {site.stats.map((s) => (
+          <div class="stat"><div class="num"><T v={s.value} />{s.suffix && <em>{s.suffix}</em>}</div><div class="lbl">{s.labelKo}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div><div class="eyebrow"><span class="dash"></span>What we do</div>
+        <h2 class="h-sec">초기 창업기업에 필요한 <b>성장의 전 과정</b></h2>
+        <p class="lead">발굴과 진단에서 사업모델 설계, 투자유치와 시장 연결까지. 단계마다 필요한 지원을 하나의 파트너가 이어서 제공합니다.</p></div>
+        <a href="/ko/services/" class="btn btn-line btn-sm">사업영역 전체 보기 →</a>
+      </div>
+      <div class="grid g4">
+        {services.map((s, i) => (
+          <a class="card reveal" href={`/ko/services/#${s.id}`}><span class="no">{String(i + 1).padStart(2, '0')}</span><Icon name={s.icon} /><h3>{s.titleKo}</h3><p>{s.summaryKo}</p><span class="more">자세히</span></a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-off">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow"><span class="dash"></span>Portfolio</div>
+      <h2 class="h-sec">함께 성장하는 <b>포트폴리오</b></h2></div><a href="/ko/portfolio/" class="btn btn-line btn-sm">전체 보기 →</a></div>
+      <div class="grid g3">
+        {featured.map((p) => (
+          <div class="card pf-card reveal">
+            <div class="logo-box">{p.logo ? <img src={p.logo} alt={p.name} /> : <div class="ph-logo">LOGO</div>}</div>
+            <div class="sector">{p.sector}</div>
+            <h3 style="margin-top:6px"><T v={p.name} /></h3>
+            <p><T v={p.oneLineKo} /></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap grid g2" style="gap:56px">
+      <div class="board reveal"><h3>모집 중인 지원사업 <a href="/ko/news/#announcements">더보기 +</a></h3>
+        <ul class="ann">{openAnn.length ? openAnn.map((a) => (
+          <li><a class="t" href={a.url} target="_blank" rel="noopener"><T v={a.title} /></a><span class="meta"><span class="dday">D-{dday(a.end)}</span></span></li>
+        )) : <li><span class="t" style="color:var(--muted)">현재 모집 중인 공고가 없습니다.</span></li>}</ul>
+        <p style="font-size:13px;color:#8C97A8;margin-top:12px">출처: K-Startup 창업지원포털 · 매일 자동 갱신</p></div>
+      <div class="board reveal"><h3>소식 <a href="/ko/news/#stories">더보기 +</a></h3>
+        <ul>{posts.slice(0, 4).map((p) => (
+          <li><a class="t" href={`/ko/news/${p.slug}/`}><span class="pill" style="margin-right:10px">{p.category}</span><T v={p.title} /></a><time>{fmtDate(p.date)}</time></li>
+        ))}</ul></div>
+    </div>
+  </section>
+
+  {latestDemo && (
+    <section class="bg-off">
+      <div class="wrap two" style="align-items:center">
+        <div class="reveal"><div class="eyebrow"><span class="dash"></span>IR Demo Day</div>
+          <h2 class="h-sec">매월 열리는 <b>솔스톤 IR 데모데이</b></h2>
+          <p class="lead">멘토링 중인 기업이 투자자 앞에서 사업을 발표하고 피드백을 받는 자리입니다.</p>
+          <p style="margin-top:22px;font-weight:600"><T v={latestDemo.title} /> · <T v={latestDemo.date} /></p>
+          <a href="/ko/news/#demoday" class="btn btn-line btn-sm" style="margin-top:20px">지난 데모데이 보기 →</a></div>
+        <div class="photo wide ph-block reveal">{latestDemo.photos?.[0] ? <img src={latestDemo.photos[0]} alt="" style="width:100%;height:100%;object-fit:cover;border-radius:14px" /> : '데모데이 현장 사진'}</div>
+      </div>
+    </section>
+  )}
+
+  <section style="border-top:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head reveal"><div><div class="eyebrow"><span class="dash"></span>Partners</div><h2 class="h-sec">함께하는 <b>협력 기관</b></h2></div><a href="/ko/network/#partners" class="btn btn-line btn-sm">네트워크 보기 →</a></div>
+      <div class="logos reveal">{partners.slice(0, 6).map((p) => <div>{p.logo ? <img src={p.logo} alt={p.name} style="max-height:60%;max-width:80%" /> : 'LOGO'}</div>)}</div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="band reveal"><div class="ghost" aria-hidden="true"></div>
+        <div><h2>다음 단계로 건너갈 <b>디딤돌</b>이 필요하신가요?</h2><p>사업 단계와 고민을 남겨주시면 담당 파트너가 연락드립니다.</p></div>
+        <div class="cta"><a href="/ko/contact/" class="btn btn-navy">상담 · 지원 신청</a></div>
+      </div>
+    </div>
+  </section>
+</Layout>

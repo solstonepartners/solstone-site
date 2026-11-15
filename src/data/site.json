@@ -1,0 +1,50 @@
+{
+  "nameKo": "솔스톤파트너스",
+  "nameEn": "Solstone Partners",
+  "representative": "[대표자명 확인]",
+  "bizNo": "[사업자등록번호]",
+  "addressKo": "[서울시 서초구 서초대로65길 13-10, 상가동 제비층 12호 — 확인]",
+  "addressEn": "[Seocho-gu, Seoul, Korea]",
+  "phone": "[070-0000-0000]",
+  "phoneEn": "[+82 70-0000-0000]",
+  "email": "[contact@solstonepartners.com]",
+  "hours": "[평일 09:00 – 18:00]",
+  "transit": "[가까운 지하철역 · 출구 · 도보 시간]",
+  "parking": "[주차 가능 여부]",
+  "instagram": "",
+  "threads": "",
+  "youtube": "",
+  "blog": "",
+  "formEndpoint": "",
+  "showPlaceholders": true,
+  "heroTitleKo": "스타트업의 성장을\n**함께 설계하는** 전략적 파트너",
+  "heroSubKo": "아이디어가 시장의 불꽃이 되고, 단단한 기초 위에서 다음 단계로 이어지도록. 솔스톤파트너스는 초기 창업기업의 사업모델 설계부터 투자유치까지 같은 테이블에서 함께합니다.",
+  "overviewKo": "[회사 개요 3~4문장 — 누구를, 무엇으로, 어떻게 돕는 회사인지]",
+  "founded": "[2026년 00월]",
+  "stats": [
+    {
+      "value": "[00]",
+      "suffix": "+",
+      "labelKo": "포트폴리오 기업",
+      "labelEn": "Portfolio companies"
+    },
+    {
+      "value": "[00]",
+      "suffix": "+",
+      "labelKo": "IR · 사업계획 심사 참여",
+      "labelEn": "IR reviews"
+    },
+    {
+      "value": "[00]",
+      "suffix": "+",
+      "labelKo": "강의 · 교육",
+      "labelEn": "Lectures & programs"
+    },
+    {
+      "value": "[00]",
+      "suffix": "",
+      "labelKo": "전문위원",
+      "labelEn": "Sector experts"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/KoLayout.astro';
+import T from '../../components/T.astro';
+import Icon from '../../components/Icon.astro';
+import edu from '../../data/education.json';
+import leaders from '../../data/leadership.json';
+import experts from '../../data/experts.json';
+
+const instructors = [
+  ...leaders.filter((p) => p.instructor).map((p) => ({ name: p.name, title: p.titleKo, photo: p.photo, bio: p.bioKo })),
+  ...experts.people.filter((p) => p.instructor).map((p) => ({ name: p.name, title: `${p.sector} · ${p.title}`, photo: p.photo, bio: p.bio })),
+];
+---
+<Layout title="교육" active="education"
+  sub={{ crumb: '교육', title: '<b>교육</b> · 강의', lead: edu.intro }}
+  lnb={[['교육 프로그램', 'courses'], ['강사진', 'instructors'], ['출강 · 특강 문의', 'request']]}>
+  <div class="sub-sec" id="courses"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Courses</div><h2 class="h-sec">교육 <b>프로그램</b></h2></div></div>
+    <div class="grid g3">
+      {edu.courses.map((c) => (
+        <div class="card"><Icon name="book" /><h3><T v={c.title} /></h3><p><T v={c.desc} /></p>
+          <dl class="dl" style="grid-template-columns:56px 1fr;gap:6px 12px;font-size:14px;margin-top:18px"><dt>대상</dt><dd><T v={c.audience} /></dd><dt>시간</dt><dd><T v={c.duration} /></dd><dt>강사</dt><dd><T v={c.instructor} /></dd></dl></div>
+      ))}
+    </div>
+  </div></div>
+  <div class="sub-sec bg-off" id="instructors"><div class="wrap">
+    <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Instructors</div><h2 class="h-sec"><b>강사진</b></h2></div></div>
+    <div class="grid g2" style="gap:28px">
+      {instructors.map((p) => (
+        <div class="card person"><div class="ava">{p.photo ? <img src={p.photo} alt={p.name} /> : '사진'}</div>
+          <div><div class="role"><T v={p.title} /></div><h3><T v={p.name} /></h3><T tag="div" class="bio" v={p.bio} /></div></div>
+      ))}
+    </div>
+  </div></div>
+  <div class="sub-sec" id="request"><div class="wrap">
+    <div class="band"><div class="ghost" aria-hidden="true"></div>
+      <div><h2>기관 · 기업 <b>출강과 특강</b>을 진행합니다</h2><p>주제 · 대상 · 일정을 알려주시면 맞는 강사와 커리큘럼을 제안해 드립니다.</p></div>
+      <div class="cta"><a href="/ko/contact/?type=edu" class="btn btn-navy">출강 문의</a></div></div>
+  </div></div>
+</Layout>

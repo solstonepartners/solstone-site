@@ -1,0 +1,47 @@
+{
+  "intro": "현장 멘토링에서 검증한 사례를 바탕으로 창업자와 기관에 필요한 실무 강의를 제공합니다.",
+  "courses": [
+    {
+      "title": "PSST 사업계획서 작성",
+      "audience": "[예비 · 초기 창업자]",
+      "duration": "[90분 / 3시간]",
+      "instructor": "한용복",
+      "desc": "[문제 · 해결 · 성장전략 · 팀 구조로 사업계획서 쓰기]"
+    },
+    {
+      "title": "비즈니스모델 설계",
+      "audience": "[창업자 · 기관]",
+      "duration": "[90분]",
+      "instructor": "권혁",
+      "desc": "[강의 소개 2줄]"
+    },
+    {
+      "title": "케이스 스터디로 배우는 데이터 분석",
+      "audience": "[기업 · 기관]",
+      "duration": "[90분]",
+      "instructor": "안병훈",
+      "desc": "[강의 소개 2줄]"
+    },
+    {
+      "title": "[HR · 조직 관리 특강]",
+      "audience": "[대상]",
+      "duration": "[시간]",
+      "instructor": "[강사]",
+      "desc": "[강의 소개]"
+    },
+    {
+      "title": "[수출 · 무역 특강]",
+      "audience": "[대상]",
+      "duration": "[시간]",
+      "instructor": "[강사]",
+      "desc": "[강의 소개]"
+    },
+    {
+      "title": "[영업 · 마케팅 특강]",
+      "audience": "[대상]",
+      "duration": "[시간]",
+      "instructor": "[강사]",
+      "desc": "[강의 소개]"
+    }
+  ]
+}

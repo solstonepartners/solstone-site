@@ -1,0 +1,49 @@
+name: 사이트 배포
+on:
+  push:
+    branches: [main]          # 관리 화면(Pages CMS)에서 저장하면 자동 실행
+  schedule:
+    - cron: '17 21 * * *'     # 매일 오전 6시 17분(한국 시간) — 지원사업 공고 갱신 후 재배포
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: 지원사업 공고 수집 (K-Startup)
+        if: github.event_name != 'push'
+        run: node scripts/fetch-kstartup.mjs
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      - name: 공고 변경분 저장
+        if: github.event_name != 'push'
+        run: |
+          if [ -n "$(git status --porcelain src/data/announcements.json)" ]; then
+            git config user.name "solstone-bot"
+            git config user.email "bot@solstonepartners.com"
+            git add src/data/announcements.json
+            git commit -m "지원사업 공고 자동 갱신"
+            git push
+          fi
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

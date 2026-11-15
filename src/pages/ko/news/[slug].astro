@@ -1,0 +1,25 @@
+---
+import Layout from '../../../layouts/KoLayout.astro';
+import T from '../../../components/T.astro';
+
+export async function getStaticPaths() {
+  const mods = import.meta.glob('../../../content/news/*.md', { eager: true });
+  return Object.values(mods).map((p) => ({
+    params: { slug: p.file.split('/').pop().replace(/\.md$/, '') },
+    props: { post: p },
+  }));
+}
+const { post } = Astro.props;
+const fm = post.frontmatter;
+const Content = post.Content;
+const fmtDate = (d) => String(d).slice(0, 10).replaceAll('-', '.');
+---
+<Layout title={fm.title} active="news">
+  <div class="sub-sec"><div class="wrap article">
+    <a href="/ko/news/#stories" style="font-size:14px;color:var(--slate)">← 소식 목록</a>
+    <div class="meta" style="margin-top:22px">{fm.category} · {fmtDate(fm.date)}</div>
+    <h1><T v={fm.title} /></h1>
+    {fm.cover && <div class="cover"><img src={fm.cover} alt="" /></div>}
+    <div class="body"><Content /></div>
+  </div></div>
+</Layout>

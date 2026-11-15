@@ -1,0 +1,70 @@
+[
+  {
+    "id": "accelerating",
+    "icon": "rocket",
+    "titleKo": "액셀러레이팅 · 성장전략 컨설팅",
+    "titleEn": "Acceleration & Growth Strategy",
+    "summaryKo": "초기 창업기업을 발굴·진단하고, 비즈니스모델 설계부터 사업화·브랜드·마케팅 전략까지 밀착 멘토링으로 함께 실행합니다.",
+    "summaryEn": "We find and diagnose early-stage ventures, then work alongside founders from business-model design to go-to-market execution.",
+    "target": "[예비 · 초기 창업기업, 중소기업]",
+    "items": [
+      "[사업 진단 리포트]",
+      "[비즈니스모델 설계 · 재설계]",
+      "[1:1 정기 멘토링 · 실행 과제 관리]"
+    ],
+    "process": "[진단 → 과제 설정 → 정기 멘토링 → 성과 점검]",
+    "proofImages": []
+  },
+  {
+    "id": "investment",
+    "icon": "chart",
+    "titleKo": "투자유치 지원",
+    "titleEn": "Investment Readiness",
+    "summaryKo": "투자자가 묻는 질문에 답할 수 있도록 사업계획과 IR 자료를 다듬고, 투자자 미팅과 데모데이를 준비합니다.",
+    "summaryEn": "We sharpen business plans and IR decks through an investor's lens and prepare founders for investor meetings and demo days.",
+    "target": "[시드 · 프리A 투자 준비 기업]",
+    "items": [
+      "[IR 덱 · 사업계획서 고도화]",
+      "[모의 IR · 피드백]",
+      "[투자자 네트워크 연결]"
+    ],
+    "process": "[절차 · 기간]",
+    "proofTitle": "개인투자조합 결성 실적",
+    "proofImages": [
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "product",
+    "icon": "gear",
+    "titleKo": "제품개발 · 기술사업화",
+    "titleEn": "Product & Commercialization",
+    "summaryKo": "대기업 상품기획·제품개발 실무 경험으로 제품 콘셉트, 개발 로드맵, 양산·출시 과정을 자문합니다.",
+    "summaryEn": "Drawing on in-house product planning experience at major manufacturers, we advise on product concept, development roadmap and launch.",
+    "target": "[하드웨어 · 제조 · 딥테크 스타트업]",
+    "items": [
+      "[제품 콘셉트 · 사양 정의]",
+      "[개발 로드맵 · 원가 검토]",
+      "[출시 · 판로 전략]"
+    ],
+    "process": "[절차 · 기간]",
+    "proofImages": []
+  },
+  {
+    "id": "program-operation",
+    "icon": "flag",
+    "titleKo": "지원사업 운영",
+    "titleEn": "Programs & Education",
+    "summaryKo": "정부·공공·민간 창업지원 프로그램을 기획하고, 운영기관으로서 모집·선발·보육·성과관리를 수행합니다.",
+    "summaryEn": "We design and run startup support programs for public and private partners, and deliver practical education for founders.",
+    "target": "[지원사업 발주 기관 · 지자체 · 대학]",
+    "items": [
+      "[프로그램 기획 · 설계]",
+      "[참여기업 모집 · 선발 · 평가]",
+      "[보육 · 성과관리 · 결과보고]"
+    ],
+    "process": "[협업 방식]",
+    "proofImages": []
+  }
+]

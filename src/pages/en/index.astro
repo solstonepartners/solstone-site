@@ -1,0 +1,116 @@
+---
+import '../../styles/en.css';
+import T from '../../components/T.astro';
+import en from '../../data/en.json';
+import site from '../../data/site.json';
+import services from '../../data/services.json';
+import portfolio from '../../data/portfolio.json';
+import leaders from '../../data/leadership.json';
+import experts from '../../data/experts.json';
+import partners from '../../data/partners.json';
+import { rich } from '../../lib/fmt.js';
+
+const featured = portfolio.filter((p) => p.featured).slice(0, 6);
+const pad = (i) => String(i + 1).padStart(2, '0');
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solstone Partners — Accelerator & Growth Advisory, Seoul</title>
+<meta name="description" content={en.heroSub}>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="ko" href="/ko/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</head>
+<body class={site.showPlaceholders ? 'review' : ''}>
+<header class="top" id="top"><div class="wrap">
+  <a href="#" class="brand"><img src="/uploads/brand/symbol.png" alt=""><b>Solstone Partners</b></a>
+  <nav><a href="#who">About</a><a href="#what">Services</a><a href="#portfolio">Portfolio</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+  <span class="lang"><a href="/en/" class="on">EN</a>/<a href="/ko/">한글</a></span>
+  <a href="#contact" class="talk">Let's talk</a>
+</div></header>
+
+<main>
+  <section class="hero"><div class="wrap">
+    <div class="eyebrow"><span>{en.eyebrow}</span><span>Your ambition. Our foundation.</span></div>
+    <h1 class="reveal" set:html={rich(en.heroTitle)} />
+    <div class="sub reveal"><p>{en.heroSub}</p>
+      <div class="ctas"><a href="#what" class="btn solid">Explore what we do →</a><a href="#contact" class="btn">Contact us</a></div></div>
+    <div class="hero-img reveal"><span class="label">Hero photo — Seoul skyline or team at work</span><span class="coord">SEOUL, KOREA · 37.5665° N, 126.9780° E</span></div>
+    <div class="taglines"><div><small>A SOLID FOUNDATION</small><p>Field-tested advice. <em>Practical</em> execution.</p></div><div><small>BUILT FOR WHAT'S NEXT</small><p>New markets. <em>Lasting</em> growth.</p></div></div>
+  </div></section>
+
+  <section id="who"><div class="wrap">
+    <div class="num"><b>01</b> / Who We Are</div>
+    <h2 class="big reveal" set:html={rich(en.whoTitle)} />
+    <div class="cols reveal">{en.whoBody.map((p) => <p set:html={p.startsWith('[') ? `<span class="ph">${rich(p)}</span>` : rich(p)} />)}</div>
+  </div></section>
+
+  <section id="what"><div class="wrap">
+    <div class="num"><b>02</b> / What We Do</div>
+    <h2 class="big reveal">Four disciplines. <em>One</em> partner.</h2>
+    <div class="svc reveal">{services.map((s, i) => <div><div class="n">{pad(i)}</div><h3>{s.titleEn}</h3><p>{s.summaryEn}</p></div>)}</div>
+  </div></section>
+
+  <section id="portfolio"><div class="wrap">
+    <div class="num"><b>03</b> / Portfolio</div>
+    <h2 class="big reveal">Every company has its <em>own</em> story.</h2>
+    <div class="pf">{featured.map((p) => (
+      <div class="c reveal"><div class="logo">{p.logo ? <img src={p.logo} alt={p.nameEn || p.name} /> : <span>LOGO</span>}</div>
+        <div class="sector">{p.sectorEn || p.sector}</div><h3><T v={p.nameEn || p.name} /></h3><p><T v={p.oneLineEn} /></p></div>
+    ))}</div>
+  </div></section>
+
+  <section id="how"><div class="wrap">
+    <div class="num"><b>04</b> / How We Work</div>
+    <h2 class="big reveal" set:html={rich(en.howTitle)} />
+    <div class="how reveal">{en.how.map((h, i) => <div><div class="n">{pad(i)}</div><h3>{h.title}</h3><div class="line">{h.line}</div><p>{h.body}</p></div>)}</div>
+  </div></section>
+
+  <section id="team"><div class="wrap">
+    <div class="num"><b>05</b> / Team &amp; Expert Network</div>
+    <h2 class="big reveal">Practitioners, <em>not</em> spectators.</h2>
+    <div class="team">{leaders.map((p) => (
+      <div class="reveal"><div class="ph-img">{p.photo ? <img src={p.photo} alt={p.nameEn || p.name} /> : 'Photo'}</div><h3><T v={p.nameEn || p.name} /></h3><small><T v={p.titleEn} /></small></div>
+    ))}</div>
+    <div class="chips reveal">{experts.sectors.map((s) => <span>{s.en}</span>)}</div>
+  </div></section>
+
+  <section id="partners"><div class="wrap">
+    <div class="num"><b>06</b> / Partners</div>
+    <h2 class="big reveal">Better, <em>together</em>.</h2>
+    <div class="plogos reveal">{partners.map((p) => <div title={p.name}>{p.logo ? <img src={p.logo} alt={p.name} /> : 'LOGO'}</div>)}</div>
+  </div></section>
+
+  <section id="contact" class="contact"><div class="wrap">
+    <div class="num" style="color:#8A92A3"><b>07</b> / Contact</div>
+    <h2 class="big" set:html={rich(en.contactTitle).replace('next', '<em>next</em>')} />
+    <div class="cols">
+      <form class="f" id="ef">
+        <input name="name" placeholder="Name *" required><input name="company" placeholder="Company">
+        <input name="email" type="email" placeholder="Email *" required><input name="country" placeholder="Country">
+        <textarea class="full" name="message" placeholder="How can we help? *" required></textarea>
+        <button type="submit">Send message →</button><div class="notice" id="enotice"></div>
+      </form>
+      <div class="cinfo"><p set:html={rich(en.contactBody).replace(/\[(.+?)\]/g, '<span class="ph">[$1]</span>')} />
+        <div><small>EMAIL</small><T v={site.email} /></div>
+        <div><small>PHONE</small><T v={site.phoneEn} /></div>
+        <div><small>OFFICE</small><T v={site.addressEn} /></div></div>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap"><span>© {new Date().getFullYear()} Solstone Partners · Seoul, Korea</span><span>ACCELERATE · ADVISE · GROW TOGETHER &nbsp;·&nbsp; <a href="/ko/">한국어</a></span></div></footer>
+{site.showPlaceholders && <button class="review-toggle" id="reviewToggle" type="button"><span class="sw"></span>Placeholders</button>}
+<script is:inline define:vars={{ endpoint: site.formEndpoint }}>
+  var t=document.getElementById('top');window.addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>10);},{passive:true});
+  var r=document.getElementById('reviewToggle');if(r)r.addEventListener('click',function(){document.body.classList.toggle('review');});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12}):null;
+  document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in');});
+  document.getElementById('ef').addEventListener('submit',function(e){e.preventDefault();var n=document.getElementById('enotice');n.style.display='block';
+    if(!endpoint){n.textContent='Our contact form is being set up — please email us directly.';return;}
+    fetch(endpoint,{method:'POST',headers:{Accept:'application/json'},body:new FormData(this)}).then(function(r){n.textContent=r.ok?'Thank you — we will be in touch shortly.':'Something went wrong. Please email us directly.';}).catch(function(){n.textContent='Something went wrong. Please email us directly.';});});
+</script>
+</body>
+</html>

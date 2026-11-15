@@ -1,0 +1,78 @@
+{
+  "sectors": [
+    {
+      "ko": "AI",
+      "en": "AI"
+    },
+    {
+      "ko": "이커머스",
+      "en": "E-commerce"
+    },
+    {
+      "ko": "정보통신",
+      "en": "ICT"
+    },
+    {
+      "ko": "바이오",
+      "en": "Bio"
+    },
+    {
+      "ko": "소부장",
+      "en": "Materials & Parts"
+    },
+    {
+      "ko": "푸드테크",
+      "en": "Food Tech"
+    },
+    {
+      "ko": "어그리테크",
+      "en": "Agri Tech"
+    },
+    {
+      "ko": "피지컬 로봇",
+      "en": "Physical Robotics"
+    },
+    {
+      "ko": "재무 · 회계",
+      "en": "Finance"
+    },
+    {
+      "ko": "HR · 조직",
+      "en": "HR"
+    },
+    {
+      "ko": "수출 · 무역",
+      "en": "Export & Trade"
+    },
+    {
+      "ko": "영업 · 마케팅",
+      "en": "Sales & Marketing"
+    }
+  ],
+  "people": [
+    {
+      "name": "[이름]",
+      "sector": "AI",
+      "title": "[직함 · 소속]",
+      "photo": "",
+      "bio": "[약력 2줄]",
+      "instructor": false
+    },
+    {
+      "name": "[이름]",
+      "sector": "바이오",
+      "title": "[직함 · 소속]",
+      "photo": "",
+      "bio": "[약력 2줄]",
+      "instructor": false
+    },
+    {
+      "name": "[이름]",
+      "sector": "수출 · 무역",
+      "title": "[직함 · 소속]",
+      "photo": "",
+      "bio": "[약력 2줄]",
+      "instructor": true
+    }
+  ]
+}

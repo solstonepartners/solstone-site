@@ -1,0 +1,6 @@
+---
+import { phRich } from '../lib/fmt.js';
+const { v = '', tag = 'span', class: cls } = Astro.props;
+const Tag = tag;
+---
+<Tag class={cls} set:html={phRich(v)} />

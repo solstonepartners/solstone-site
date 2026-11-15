@@ -1,0 +1,114 @@
+---
+import '../styles/ko.css';
+import site from '../data/site.json';
+import T from '../components/T.astro';
+
+const { title, active = '', sub = null, lnb = [], description } = Astro.props;
+// sub = { crumb, title(html), lead }
+const menu = [
+  { key: 'about', ko: '회사소개', en: 'About', href: '/ko/about/', subs: [['개요 · 사명의 의미', 'overview'], ['리더십', 'leadership'], ['연혁', 'history'], ['오시는 길', 'location']] },
+  { key: 'services', ko: '사업영역', en: 'Services', href: '/ko/services/', subs: [['액셀러레이팅 · 성장전략', 'accelerating'], ['투자유치 지원', 'investment'], ['제품개발 · 기술사업화', 'product'], ['지원사업 운영', 'program-operation']] },
+  { key: 'portfolio', ko: '포트폴리오', en: 'Portfolio', href: '/ko/portfolio/', subs: [['포트폴리오 기업', 'companies'], ['수행실적', 'track-record']] },
+  { key: 'network', ko: '네트워크', en: 'Network', href: '/ko/network/', subs: [['전문위원', 'experts'], ['협력기관 · MOU', 'partners']] },
+  { key: 'education', ko: '교육', en: 'Education', href: '/ko/education/', subs: [['교육 프로그램', 'courses'], ['강사진', 'instructors'], ['출강 · 특강 문의', 'request']] },
+  { key: 'news', ko: '프로그램·소식', en: 'News', href: '/ko/news/', subs: [['지원사업 공고', 'announcements'], ['IR 데모데이', 'demoday'], ['활동 소식', 'stories'], ['자주 묻는 질문', 'faq']] },
+];
+const pageTitle = title ? `${title} | 솔스톤파트너스` : '솔스톤파트너스 Solstone Partners';
+---
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{pageTitle}</title>
+<meta name="description" content={description || '솔스톤파트너스는 초기 창업기업의 사업모델 설계부터 투자유치까지 함께하는 액셀러레이팅 · 성장전략 파트너입니다.'}>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="alternate" hreflang="en" href="/en/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+</head>
+<body class={site.showPlaceholders ? 'review' : ''}>
+<header class="gnb">
+  <div class="wrap">
+    <a href="/ko/" class="logo" aria-label="솔스톤파트너스 홈">
+      <img src="/uploads/brand/symbol.png" alt="">
+      <span class="sep"></span>
+      <span><span class="ko">솔스톤파트너스</span><br><span class="en">Solstone Partners</span></span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      {menu.map((m) => (
+        <div class="item">
+          <a href={m.href} class={active === m.key ? 'active' : ''}>{m.ko}<small>{m.en}</small></a>
+          <div class="drop">{m.subs.map(([label, id]) => <a href={`${m.href}#${id}`}>{label}</a>)}</div>
+        </div>
+      ))}
+    </nav>
+    <a href="/ko/contact/" class="btn btn-navy btn-sm">문의하기</a>
+    <a href="/en/" class="nav-lang" aria-label="English">EN</a>
+    <button class="burger" aria-label="메뉴 열기" id="burger"><span></span></button>
+  </div>
+  <div class="mnav" id="mnav">
+    {menu.map((m) => (
+      <>
+        <a class="top" href={m.href}>{m.ko}</a>
+        <div class="subs">{m.subs.map(([label, id]) => <a href={`${m.href}#${id}`}>{label}</a>)}</div>
+      </>
+    ))}
+    <a class="top" href="/ko/contact/" style="color:var(--terra)">문의하기</a>
+    <a class="top" href="/en/">English</a>
+  </div>
+</header>
+
+<main>
+  {sub && (
+    <>
+      <div class="subhero"><div class="ghost" aria-hidden="true"></div><div class="wrap" style="position:relative">
+        <div class="crumb">HOME › <b>{sub.crumb}</b></div>
+        <h1 set:html={sub.title} />
+        {sub.lead && <p>{sub.lead}</p>}
+      </div><div class="spacer"></div></div>
+      {lnb.length > 0 && (
+        <div class="lnb"><div class="wrap">{lnb.map(([label, id]) => <a href={`#${id}`} data-spy={id}>{label}</a>)}</div></div>
+      )}
+    </>
+  )}
+  <slot />
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div><a href="/ko/" class="logo"><img src="/uploads/brand/symbol.png" alt=""><span class="sep"></span><span><span class="ko">솔스톤파트너스</span><br><span class="en">Solstone Partners</span></span></a>
+        <div class="info">
+          <b>대표</b><T v={site.representative} /> &nbsp;·&nbsp; <b>사업자등록번호</b><T v={site.bizNo} /><br>
+          <b>주소</b><T v={site.addressKo} /><br>
+          <b>T</b><T v={site.phone} /> &nbsp;·&nbsp; <b>E</b><T v={site.email} />
+        </div></div>
+      <div class="links">
+        <div><h5>회사</h5><a href="/ko/about/">회사소개</a><a href="/ko/services/">사업영역</a><a href="/ko/portfolio/">포트폴리오</a></div>
+        <div><h5>함께하기</h5><a href="/ko/network/">네트워크</a><a href="/ko/education/">교육</a><a href="/ko/news/">프로그램 · 소식</a></div>
+        <div><h5>연락</h5><a href="/ko/contact/">문의하기</a>{site.instagram && <a href={site.instagram}>Instagram</a>}{site.threads && <a href={site.threads}>Threads</a>}{site.youtube && <a href={site.youtube}>YouTube</a>}<a href="/en/">English</a></div>
+      </div>
+    </div>
+    <div class="bottom"><span>© {new Date().getFullYear()} Solstone Partners. All rights reserved.</span><span><a href="/ko/privacy/">개인정보처리방침</a> &nbsp;·&nbsp; INVEST · ACCELERATE · GROW TOGETHER</span></div>
+  </div>
+</footer>
+
+{site.showPlaceholders && <button class="review-toggle" id="reviewToggle" type="button"><span class="sw"></span><span class="key"></span>입력 필요 표시</button>}
+
+<script is:inline>
+(function(){
+  var b=document.getElementById('burger'); if(b) b.addEventListener('click',function(){document.getElementById('mnav').classList.toggle('open');});
+  var r=document.getElementById('reviewToggle'); if(r) r.addEventListener('click',function(){document.body.classList.toggle('review');});
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{threshold:.12}):null;
+  document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('in');});
+  var spy=document.querySelectorAll('.lnb a[data-spy]');
+  if(spy.length) window.addEventListener('scroll',function(){var cur=null;spy.forEach(function(a){var t=document.getElementById(a.getAttribute('data-spy'));if(t&&t.getBoundingClientRect().top<180)cur=a;});spy.forEach(function(a){a.classList.toggle('on',a===cur);});},{passive:true});
+  document.querySelectorAll('[data-filter-group]').forEach(function(g){
+    g.addEventListener('click',function(e){var btn=e.target.closest('button');if(!btn)return;g.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===btn);});
+      var f=btn.getAttribute('data-f'),tgt=document.querySelectorAll(g.getAttribute('data-filter-group'));
+      tgt.forEach(function(el){el.style.display=(f==='all'||el.getAttribute('data-c')===f)?'':'none';});});
+  });
+})();
+</script>
+</body>
+</html>

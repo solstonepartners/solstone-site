@@ -1,0 +1,35 @@
+{
+  "eyebrow": "Accelerator · Advisory · Seoul",
+  "heroTitle": "Building Korea's next ventures, *together*.",
+  "heroSub": "Solstone Partners is a Seoul-based accelerator and growth advisory firm. We help early-stage companies design their business, get investment-ready and connect with the partners they need to scale.",
+  "whoTitle": "Big ideas need a solid foundation.",
+  "whoBody": [
+    "Our name says what we do. *Sol* is the spark of a new idea; *Stone* is the cornerstone it stands on and the stepping stone to what comes next.",
+    "[Second paragraph — who we serve, where we work, what makes the team different.]"
+  ],
+  "howTitle": "Less guesswork. More forward motion.",
+  "how": [
+    {
+      "title": "Discover",
+      "line": "First, we listen.",
+      "body": "We diagnose the business, market and team."
+    },
+    {
+      "title": "Design",
+      "line": "Then, we make a plan.",
+      "body": "Business model, go-to-market and investment story."
+    },
+    {
+      "title": "Accelerate",
+      "line": "We work alongside.",
+      "body": "Hands-on mentoring with clear milestones."
+    },
+    {
+      "title": "Connect",
+      "line": "And open doors.",
+      "body": "Investors, partners and public programs."
+    }
+  ],
+  "contactTitle": "What's your next chapter?",
+  "contactBody": "Tell us about your company and we'll get back to you within [two] business days."
+}
