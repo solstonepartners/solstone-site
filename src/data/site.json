@@ -1,13 +1,13 @@
 {
-  "nameKo": "솔스톤파트너스",
-  "nameEn": "Solstone Partners",
-  "representative": "[대표자명 확인]",
+  "nameKo": "모아경영연구소",
+  "nameEn": "MOA Business Lab",
+  "representative": "권혁",
   "bizNo": "[사업자등록번호]",
-  "addressKo": "[서울시 서초구 서초대로65길 13-10, 상가동 제비층 12호 — 확인]",
-  "addressEn": "[Seocho-gu, Seoul, Korea]",
-  "phone": "[070-0000-0000]",
-  "phoneEn": "[+82 70-0000-0000]",
-  "email": "[contact@solstonepartners.com]",
+  "addressKo": "서울시 서초구 서초대로65길 13-10, 상가동 제비층 12호",
+  "addressEn": "13-10 Seocho-daero 65-gil, Seocho-gu, Seoul, Korea",
+  "phone": "010-4320-4686",
+  "phoneEn": "+82 10-4320-4686",
+  "email": "hyuk.cmc@gmail.com",
   "hours": "[평일 09:00 – 18:00]",
   "transit": "[가까운 지하철역 · 출구 · 도보 시간]",
   "parking": "[주차 가능 여부]",
@@ -17,22 +17,22 @@
   "blog": "",
   "formEndpoint": "",
   "showPlaceholders": true,
-  "heroTitleKo": "스타트업의 성장을\n**함께 설계하는** 전략적 파트너",
-  "heroSubKo": "아이디어가 시장의 불꽃이 되고, 단단한 기초 위에서 다음 단계로 이어지도록. 솔스톤파트너스는 초기 창업기업의 사업모델 설계부터 투자유치까지 같은 테이블에서 함께합니다.",
-  "overviewKo": "[회사 개요 3~4문장 — 누구를, 무엇으로, 어떻게 돕는 회사인지]",
-  "founded": "[2026년 00월]",
+  "heroTitleKo": "사업의 모델을 세우고,\n**성장을 앞당기는** 경영 파트너",
+  "heroSubKo": "모아경영연구소(MOA Business Lab)는 사업모델 설계(Model), 실행 최적화(Optimize), 성장 가속(Accelerate)의 세 단계로 창업기업과 중소기업의 경영 과제를 함께 풉니다.",
+  "overviewKo": "모아경영연구소는 경영지도사가 직접 진단하고 실행까지 함께하는 경영컨설팅 연구소입니다. 대기업 상품기획 · 제품개발 현장 경험과 창업 멘토링 · 심사 경험을 바탕으로 창업기업과 중소기업의 사업모델, 상품, 마케팅 과제를 다룹니다.",
+  "founded": "[2026년 1월 — 확인]",
   "stats": [
     {
       "value": "[00]",
       "suffix": "+",
-      "labelKo": "포트폴리오 기업",
-      "labelEn": "Portfolio companies"
+      "labelKo": "컨설팅 · 멘토링 기업",
+      "labelEn": "Companies advised"
     },
     {
       "value": "[00]",
       "suffix": "+",
-      "labelKo": "IR · 사업계획 심사 참여",
-      "labelEn": "IR reviews"
+      "labelKo": "사업계획 · IR 심사 참여",
+      "labelEn": "Plan & IR reviews"
     },
     {
       "value": "[00]",
@@ -43,8 +43,8 @@
     {
       "value": "[00]",
       "suffix": "",
-      "labelKo": "전문위원",
-      "labelEn": "Sector experts"
+      "labelKo": "협력 전문가",
+      "labelEn": "Expert partners"
     }
   ]
 }

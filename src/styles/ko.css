@@ -39,7 +39,7 @@ body.review .review-toggle .key{display:inline-block}
 header.gnb{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
 .gnb .wrap{display:flex;align-items:center;height:76px;gap:28px}
 .logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
-.logo img{height:36px;width:auto}
+.logo img{height:24px;width:auto}
 .logo .sep{width:1px;height:30px;background:#C6CDD8}
 .logo .ko{font-weight:700;font-size:17px;letter-spacing:-.01em;line-height:1.15;color:var(--navy)}
 .logo .en{font-size:11.5px;color:var(--slate);letter-spacing:.06em;line-height:1.2}
@@ -186,7 +186,7 @@ footer .bottom a{color:var(--ink);font-weight:600}
 .tl::before{content:"";position:absolute;left:-37px;top:7px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--navy)}
 .tl.now::before{background:var(--terra);border-color:var(--terra)}
 .tl li{list-style:none;padding:3px 0;font-size:15.5px;color:#33415C}
-.tl li span{color:var(--slate);display:inline-block;width:46px;font-size:14px}
+.tl li > span:first-child{color:var(--slate);display:inline-block;width:46px;font-size:14px}
 .map{aspect-ratio:21/9;border-radius:var(--r);background:#E9EEF4;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#8C97A8;font-size:14px}
 .map::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.6%,#D6DEE8 49.6% 50.4%,transparent 50.4%),linear-gradient(0deg,transparent 49.2%,#D6DEE8 49.2% 50.8%,transparent 50.8%),linear-gradient(28deg,transparent 60%,#DCE3EC 60% 61.5%,transparent 61.5%)}
 .map .pin{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
@@ -281,8 +281,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:15px}
   .hero .tag{letter-spacing:.18em;font-size:11px}
   .board li time{display:none}
 }
-.ghost{background:url(/uploads/brand/symbol-ghost.png) no-repeat center/contain;aspect-ratio:776/900}
-.sym-img{display:block;width:48px;aspect-ratio:166/192;margin:0 auto 16px;background:url(/uploads/brand/symbol.png) no-repeat center/contain}
+.ghost{background:url(/uploads/brand/ring-ghost.svg) no-repeat center/contain;aspect-ratio:1}
+.sym-img{display:block;width:72px;aspect-ratio:20/6.682;margin:0 auto 16px;background:url(/uploads/brand/moa.svg) no-repeat center/contain}
 .map .pin .sym-img{margin:0}
 .empty .sym-img{opacity:.6}
 

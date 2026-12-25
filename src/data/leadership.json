@@ -1,19 +1,9 @@
 [
   {
-    "name": "한용복",
-    "nameEn": "[Yongbok Han]",
-    "titleKo": "CEO",
-    "titleEn": "Chief Executive Officer",
-    "photo": "",
-    "bioKo": "[약력 3~4줄]",
-    "bioEn": "",
-    "instructor": true
-  },
-  {
     "name": "권혁",
     "nameEn": "Hyuk Kwon",
-    "titleKo": "운영책임연구원",
-    "titleEn": "Head of Operations",
+    "titleKo": "대표 · 경영지도사",
+    "titleEn": "CEO · Certified Management Consultant",
     "photo": "",
     "bioKo": "경영지도사(마케팅) · 창업보육매니저\nLG전자 H&A사업부 상품기획 · 제품개발\n코웨이 키친가전 상품기획\n[약력 보완]",
     "bioEn": "",
@@ -22,18 +12,8 @@
   {
     "name": "안병훈",
     "nameEn": "[Byunghoon Ahn]",
-    "titleKo": "CFO",
-    "titleEn": "Chief Financial Officer",
-    "photo": "",
-    "bioKo": "[약력 3~4줄]",
-    "bioEn": "",
-    "instructor": true
-  },
-  {
-    "name": "김진혁",
-    "nameEn": "[Jinhyuk Kim]",
-    "titleKo": "기술 및 영업이사",
-    "titleEn": "Director of Technology & Sales",
+    "titleKo": "[수석연구위원 — 직책 확정 필요]",
+    "titleEn": "[Senior Research Fellow]",
     "photo": "",
     "bioKo": "[약력 3~4줄]",
     "bioEn": "",

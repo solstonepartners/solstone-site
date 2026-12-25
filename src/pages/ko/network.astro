@@ -24,7 +24,7 @@ const types = [...new Set(partners.map((p) => p.type))];
   </div></div>
   <div class="sub-sec bg-off" id="partners"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Partners</div><h2 class="h-sec"><b>협력기관</b> · MOU</h2>
-      <p class="lead">투자기관 · 액셀러레이터 · 회계 · 특허 · 법무 · 연구기관과의 협약으로 기업에 필요한 전문 서비스를 연결합니다.</p></div></div>
+      <p class="lead">회계 · 특허 · 법무 · 투자기관 · 연구기관과의 협력으로 기업에 필요한 전문 서비스를 연결합니다.</p></div></div>
     {types.map((t) => (
       <div class="sector-group"><h3>{t}</h3>
         <div class="logos">{partners.filter((p) => p.type === t).map((p) => (

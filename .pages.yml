@@ -41,7 +41,7 @@ content:
           - { name: body, label: "본문", type: rich-text }
 
       - name: portfolio
-        label: "포트폴리오 기업"
+        label: "지원 기업"
         type: file
         path: src/data/portfolio.json
         format: json
@@ -49,7 +49,7 @@ content:
         fields:
           - { name: name, label: "기업명", type: string, required: true }
           - { name: nameEn, label: "기업명 (영문)", type: string }
-          - { name: sector, label: "섹터", type: string, description: "예: AI, 바이오, 이커머스, 소부장 — 같은 섹터끼리 필터로 묶입니다" }
+          - { name: sector, label: "섹터", type: string, description: "예: 제조, 소비재, IT 서비스 — 같은 섹터끼리 필터로 묶입니다" }
           - { name: sectorEn, label: "섹터 (영문)", type: string }
           - name: logo
             label: "로고"
@@ -62,26 +62,9 @@ content:
           - { name: url, label: "웹사이트", type: string }
           - { name: featured, label: "메인 · 영문에 노출", type: boolean, description: "최대 6개까지 노출됩니다" }
           - name: loi
-            label: "투자의향서 · MOU 이미지/파일"
+            label: "관련 문서 (협약서 등)"
             type: file
             options: { path: public/uploads/docs }
-
-      - name: demoday
-        label: "IR 데모데이"
-        type: file
-        path: src/data/demoday.json
-        format: json
-        list: true
-        fields:
-          - { name: round, label: "회차", type: string }
-          - { name: date, label: "날짜", type: string, description: "예: 2026-12-12" }
-          - { name: title, label: "제목", type: string }
-          - { name: companies, label: "참가 기업", type: string }
-          - { name: summary, label: "요약", type: text }
-          - name: photos
-            label: "사진"
-            type: image
-            options: { path: public/uploads/news, multiple: { max: 12 } }
 
       - name: announcements
         label: "지원사업 공고 (자동 수집)"
@@ -189,7 +172,7 @@ content:
           - { name: bizNo, label: "사업자등록번호", type: string }
           - { name: addressKo, label: "주소", type: string }
           - { name: addressEn, label: "주소 (영문)", type: string }
-          - { name: phone, label: "대표 전화 (070)", type: string }
+          - { name: phone, label: "대표 전화", type: string }
           - { name: phoneEn, label: "대표 전화 (국제 표기)", type: string }
           - { name: email, label: "대표 이메일", type: string }
           - { name: hours, label: "운영 시간", type: string }
@@ -234,7 +217,7 @@ content:
           - { name: target, label: "대상", type: string }
           - { name: items, label: "제공 내용", type: string, list: true }
           - { name: process, label: "진행 방식", type: string }
-          - { name: proofTitle, label: "증빙 자료 제목", type: string, description: "예: 개인투자조합 결성 실적" }
+          - { name: proofTitle, label: "증빙 자료 제목", type: string, description: "예: 등록증 · 수행 확인서" }
           - name: proofImages
             label: "증빙 이미지"
             type: image

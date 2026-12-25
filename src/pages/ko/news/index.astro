@@ -2,7 +2,6 @@
 import Layout from '../../../layouts/KoLayout.astro';
 import T from '../../../components/T.astro';
 import ann from '../../../data/announcements.json';
-import demoday from '../../../data/demoday.json';
 import faq from '../../../data/faq.json';
 import { dday } from '../../../lib/fmt.js';
 
@@ -13,12 +12,12 @@ const cats = [...new Set(posts.map((p) => p.category))];
 const items = [...ann.items].sort((a, b) => String(a.end).localeCompare(String(b.end)));
 const fmtDate = (d) => String(d).slice(0, 10).replaceAll('-', '.');
 ---
-<Layout title="프로그램 · 소식" active="news"
-  sub={{ crumb: '프로그램 · 소식', title: '프로그램 · <b>소식</b>', lead: '모집 중인 지원사업, 솔스톤 IR 데모데이, 그리고 현장의 활동을 전합니다.' }}
-  lnb={[['지원사업 공고', 'announcements'], ['IR 데모데이', 'demoday'], ['활동 소식', 'stories'], ['자주 묻는 질문', 'faq']]}>
+<Layout title="공고 · 소식" active="news"
+  sub={{ crumb: '공고 · 소식', title: '공고 · <b>소식</b>', lead: '모집 중인 지원사업 공고와 현장의 활동을 전합니다.' }}
+  lnb={[['지원사업 공고', 'announcements'], ['활동 소식', 'stories'], ['자주 묻는 질문', 'faq']]}>
   <div class="sub-sec" id="announcements"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Announcements</div><h2 class="h-sec">모집 중인 <b>지원사업 공고</b></h2>
-      <p class="lead">K-Startup에 올라온 창업지원사업 공고를 매일 자동으로 모아 보여드립니다. 지원 준비가 필요하면 솔스톤 멘토링으로 연결해 드립니다.</p></div>
+      <p class="lead">K-Startup에 올라온 창업지원사업 공고를 매일 자동으로 모아 보여드립니다. 지원 준비가 필요하면 멘토링으로 도와드립니다.</p></div>
       <a href="/ko/contact/?type=program" class="btn btn-navy btn-sm">공고 멘토링 상담</a></div>
     <div class="board"><ul class="ann">
       {items.map((a) => {
@@ -32,17 +31,7 @@ const fmtDate = (d) => String(d).slice(0, 10).replaceAll('-', '.');
     <p style="font-size:13px;color:#8C97A8;margin-top:14px">출처: K-Startup 창업지원포털(창업진흥원) {ann.updatedAt && `· ${ann.updatedAt} 갱신`}</p>
   </div></div>
 
-  <div class="sub-sec bg-off" id="demoday"><div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>IR Demo Day</div><h2 class="h-sec">솔스톤 <b>IR 데모데이</b></h2><p class="lead">매월 1회, 멘토링 기업이 투자자 앞에서 발표하고 피드백을 받습니다.</p></div></div>
-    <div class="gallery">
-      {demoday.map((d) => (
-        <div><div class="thumb">{d.photos?.[0] ? <img src={d.photos[0]} alt="" /> : '현장 사진'}</div>
-          <div class="cap"><T v={d.title} /><small><T v={d.date} /> · <T v={d.companies} /></small></div></div>
-      ))}
-    </div>
-  </div></div>
-
-  <div class="sub-sec" id="stories"><div class="wrap">
+  <div class="sub-sec bg-off" id="stories"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>News</div><h2 class="h-sec">활동 <b>소식</b></h2></div></div>
     <div class="filters" data-filter-group=".post-item"><button class="on" data-f="all">전체</button>{cats.map((c) => <button data-f={c}>{c}</button>)}</div>
     <div class="gallery">
@@ -53,7 +42,7 @@ const fmtDate = (d) => String(d).slice(0, 10).replaceAll('-', '.');
     </div>
   </div></div>
 
-  <div class="sub-sec bg-off" id="faq"><div class="wrap">
+  <div class="sub-sec" id="faq"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>FAQ</div><h2 class="h-sec">자주 묻는 <b>질문</b></h2></div></div>
     <div class="faq">{faq.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><div class="a"><T v={f.a} /></div></details>)}</div>
   </div></div>

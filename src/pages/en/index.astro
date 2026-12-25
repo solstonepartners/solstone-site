@@ -18,16 +18,17 @@ const pad = (i) => String(i + 1).padStart(2, '0');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solstone Partners — Accelerator & Growth Advisory, Seoul</title>
+<title>MOA Business Lab — Management Consulting, Seoul</title>
 <meta name="description" content={en.heroSub}>
-<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate icon" type="image/png" href="/favicon.png">
 <link rel="alternate" hreflang="ko" href="/ko/">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 </head>
 <body class={site.showPlaceholders ? 'review' : ''}>
 <header class="top" id="top"><div class="wrap">
-  <a href="#" class="brand"><img src="/uploads/brand/symbol.png" alt=""><b>Solstone Partners</b></a>
-  <nav><a href="#who">About</a><a href="#what">Services</a><a href="#portfolio">Portfolio</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
+  <a href="#" class="brand"><img src="/uploads/brand/moa.svg" alt="MOA"><b>Business Lab</b></a>
+  <nav><a href="#who">About</a><a href="#what">Services</a><a href="#portfolio">Clients</a><a href="#team">Team</a><a href="#contact">Contact</a></nav>
   <span class="lang"><a href="/en/" class="on">EN</a>/<a href="/ko/">한글</a></span>
   <a href="#contact" class="talk">Let's talk</a>
 </div></header>
@@ -55,7 +56,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
   </div></section>
 
   <section id="portfolio"><div class="wrap">
-    <div class="num"><b>03</b> / Portfolio</div>
+    <div class="num"><b>03</b> / Clients</div>
     <h2 class="big reveal">Every company has its <em>own</em> story.</h2>
     <div class="pf">{featured.map((p) => (
       <div class="c reveal"><div class="logo">{p.logo ? <img src={p.logo} alt={p.nameEn || p.name} /> : <span>LOGO</span>}</div>
@@ -101,7 +102,7 @@ const pad = (i) => String(i + 1).padStart(2, '0');
     </div>
   </div></section>
 </main>
-<footer><div class="wrap"><span>© {new Date().getFullYear()} Solstone Partners · Seoul, Korea</span><span>ACCELERATE · ADVISE · GROW TOGETHER &nbsp;·&nbsp; <a href="/ko/">한국어</a></span></div></footer>
+<footer><div class="wrap"><span>© {new Date().getFullYear()} MOA Business Lab · Seoul, Korea</span><span>MODEL · OPTIMIZE · ACCELERATE &nbsp;·&nbsp; <a href="/ko/">한국어</a></span></div></footer>
 {site.showPlaceholders && <button class="review-toggle" id="reviewToggle" type="button"><span class="sw"></span>Placeholders</button>}
 <script is:inline define:vars={{ endpoint: site.formEndpoint }}>
   var t=document.getElementById('top');window.addEventListener('scroll',function(){t.classList.toggle('scrolled',scrollY>10);},{passive:true});

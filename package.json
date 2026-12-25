@@ -1,5 +1,5 @@
 {
-  "name": "solstone-site",
+  "name": "moa-site",
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",

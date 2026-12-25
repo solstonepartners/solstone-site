@@ -17,7 +17,7 @@ body.review .review-toggle .sw::after{left:16px}
 .top.scrolled{border-color:var(--line)}
 .top .wrap{display:flex;align-items:center;height:76px;gap:30px}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{height:32px}
+.brand img{height:20px}
 .brand b{font-weight:700;font-size:17px;letter-spacing:-.01em;color:var(--navy)}
 .top nav{margin-left:auto;display:flex;gap:28px;font-size:15px;color:var(--muted)}
 .top nav a:hover{color:var(--ink)}

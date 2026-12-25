@@ -1,33 +1,33 @@
 {
-  "eyebrow": "Accelerator · Advisory · Seoul",
-  "heroTitle": "Building Korea's next ventures, *together*.",
-  "heroSub": "Solstone Partners is a Seoul-based accelerator and growth advisory firm. We help early-stage companies design their business, get investment-ready and connect with the partners they need to scale.",
-  "whoTitle": "Big ideas need a solid foundation.",
+  "eyebrow": "Management Consulting · Seoul",
+  "heroTitle": "Model. Optimize. *Accelerate.*",
+  "heroSub": "MOA Business Lab is a Seoul-based management consulting practice. We help startups and growing companies design their business model, sharpen products and marketing, and move faster toward the next stage.",
+  "whoTitle": "Three letters. *One* way of working.",
   "whoBody": [
-    "Our name says what we do. *Sol* is the spark of a new idea; *Stone* is the cornerstone it stands on and the stepping stone to what comes next.",
+    "Our name is our method. *Model* the business, *Optimize* how it runs, *Accelerate* what works. MOA is the order we work in.",
     "[Second paragraph — who we serve, where we work, what makes the team different.]"
   ],
   "howTitle": "Less guesswork. More forward motion.",
   "how": [
     {
-      "title": "Discover",
+      "title": "Diagnose",
       "line": "First, we listen.",
-      "body": "We diagnose the business, market and team."
+      "body": "We assess the business, market and team."
     },
     {
-      "title": "Design",
-      "line": "Then, we make a plan.",
-      "body": "Business model, go-to-market and investment story."
+      "title": "Model",
+      "line": "Then, we design.",
+      "body": "Customers, revenue model and growth path."
+    },
+    {
+      "title": "Optimize",
+      "line": "We tune what exists.",
+      "body": "Product, marketing and operations."
     },
     {
       "title": "Accelerate",
-      "line": "We work alongside.",
-      "body": "Hands-on mentoring with clear milestones."
-    },
-    {
-      "title": "Connect",
-      "line": "And open doors.",
-      "body": "Investors, partners and public programs."
+      "line": "And speed it up.",
+      "body": "Mentoring, funding programs and partners."
     }
   ],
   "contactTitle": "What's your next chapter?",

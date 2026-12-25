@@ -5,7 +5,7 @@ import Icon from '../../components/Icon.astro';
 import services from '../../data/services.json';
 ---
 <Layout title="사업영역" active="services"
-  sub={{ crumb: '사업영역', title: '사업<b>영역</b>', lead: '초기 창업기업의 발굴부터 투자 연결까지, 단계별로 필요한 지원을 이어서 제공합니다.' }}
+  sub={{ crumb: '사업영역', title: '사업<b>영역</b>', lead: '사업모델 설계부터 상품 · 마케팅, 창업 멘토링, 지원사업 운영까지 필요한 지원을 이어서 제공합니다.' }}
   lnb={services.map((s) => [s.titleKo, s.id])}>
   <div class="sub-sec"><div class="wrap">
     {services.map((s) => (
@@ -20,7 +20,7 @@ import services from '../../data/services.json';
           </div>
           {s.proofTitle && (
             <div style="margin-top:28px"><h5 style="font-size:14px;color:var(--slate)">{s.proofTitle}</h5>
-              <div class="proof">{s.proofImages.map((img, i) => <div class="doc">{img ? <img src={img} alt={`${s.proofTitle} ${i + 1}`} /> : `등록증 이미지 ${i + 1}`}</div>)}</div></div>
+              <div class="proof">{s.proofImages.map((img, i) => <div class="doc">{img ? <img src={img} alt={`${s.proofTitle} ${i + 1}`} /> : `증빙 이미지 ${i + 1}`}</div>)}</div></div>
           )}
         </div>
       </div>

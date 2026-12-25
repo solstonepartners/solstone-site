@@ -8,19 +8,19 @@ import history from '../../data/history.json';
 const years = [...new Set(history.map((h) => h.year))].sort((a, b) => b.localeCompare(a));
 ---
 <Layout title="회사소개" active="about"
-  sub={{ crumb: '회사소개', title: '회사<b>소개</b>', lead: '아이디어와 기초, 그리고 동행 — 솔스톤파트너스를 소개합니다.' }}
-  lnb={[['개요 · 사명의 의미', 'overview'], ['리더십', 'leadership'], ['연혁', 'history'], ['오시는 길', 'location']]}>
+  sub={{ crumb: '회사소개', title: '회사<b>소개</b>', lead: 'Model · Optimize · Accelerate — 모아경영연구소를 소개합니다.' }}
+  lnb={[['개요 · 이름의 의미', 'overview'], ['리더십', 'leadership'], ['연혁', 'history'], ['오시는 길', 'location']]}>
 
   <div class="sub-sec" id="overview"><div class="wrap">
     <div class="two">
-      <div><div class="eyebrow"><span class="dash"></span>Overview</div><h2 class="h-sec">스타트업의 성장을<br><b>함께 설계합니다</b></h2></div>
+      <div><div class="eyebrow"><span class="dash"></span>Overview</div><h2 class="h-sec">사업의 모델을 세우고<br><b>성장을 앞당깁니다</b></h2></div>
       <div><T tag="p" v={site.overviewKo} class="lead-17" />
-      <dl class="dl"><dt>회사명</dt><dd>{site.nameKo} ({site.nameEn})</dd><dt>대표</dt><dd><T v={site.representative} /></dd><dt>설립</dt><dd><T v={site.founded} /></dd><dt>사업영역</dt><dd>액셀러레이팅 · 성장전략 컨설팅 · 투자유치 지원 · 제품개발 · 지원사업 운영 · 교육</dd></dl></div>
+      <dl class="dl"><dt>회사명</dt><dd>{site.nameKo} ({site.nameEn})</dd><dt>대표</dt><dd><T v={site.representative} /></dd><dt>설립</dt><dd><T v={site.founded} /></dd><dt>사업영역</dt><dd>경영전략 · 사업모델 컨설팅 · 상품기획 · 마케팅 전략 · 창업 멘토링 · 지원사업 운영 · 평가 · 교육</dd></dl></div>
     </div>
     <div class="name-sym">
-      <div><div class="k">Sol</div><div class="s">라틴어 · 태양</div><p>새로운 아이디어와 시장의 불꽃, 화제성(buzz). 시장을 밝히고 주목을 만드는 에너지.</p></div>
-      <div><div class="k">Stone</div><div class="s">모퉁이돌 + 디딤돌</div><p>모든 것을 떠받치는 기초이자, 다음 단계로 건너가는 발판. 단단함과 연결을 동시에.</p></div>
-      <div><div class="k">Partners</div><div class="s">창업자 · 전문가 · 투자자</div><p>세 주체가 같은 테이블에서 함께 설계하고 함께 성장하는 동행 구조.</p></div>
+      <div><div class="k">Model</div><div class="s">사업모델 설계</div><p>고객과 수익 구조, 성장 경로를 진단하고 사업의 뼈대를 다시 세웁니다.</p></div>
+      <div><div class="k">Optimize</div><div class="s">실행 최적화</div><p>상품, 마케팅, 운영에서 효과가 큰 지점을 찾아 지금 가진 자원으로 더 나은 결과를 만듭니다.</p></div>
+      <div><div class="k">Accelerate</div><div class="s">성장 가속</div><p>멘토링과 지원사업, 협력 네트워크를 연결해 다음 단계에 더 빨리 닿도록 돕습니다.</p></div>
     </div>
   </div></div>
 
@@ -49,7 +49,7 @@ const years = [...new Set(history.map((h) => h.year))].sort((a, b) => b.localeCo
 
   <div class="sub-sec bg-off" id="location"><div class="wrap">
     <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Location</div><h2 class="h-sec"><b>오시는 길</b></h2></div></div>
-    <div class="map"><div class="pin"><span class="sym-img" style="width:42px"></span><span>지도 영역 — 네이버 · 카카오 지도 삽입 예정</span></div></div>
+    <div class="map"><div class="pin"><span class="sym-img" style="width:64px"></span><span>지도 영역 — 네이버 · 카카오 지도 삽입 예정</span></div></div>
     <dl class="dl"><dt>주소</dt><dd><T v={site.addressKo} /></dd><dt>대중교통</dt><dd><T v={site.transit} /></dd><dt>주차</dt><dd><T v={site.parking} /></dd><dt>문의</dt><dd><T v={site.phone} /> · <T v={site.email} /></dd></dl>
   </div></div>
 </Layout>

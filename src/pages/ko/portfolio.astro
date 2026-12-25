@@ -7,11 +7,11 @@ import track from '../../data/track.json';
 const sectors = [...new Set(portfolio.map((p) => p.sector))];
 const sorted = [...track].sort((a, b) => String(b.year).localeCompare(String(a.year)));
 ---
-<Layout title="포트폴리오" active="portfolio"
-  sub={{ crumb: '포트폴리오', title: '<b>포트폴리오</b>', lead: '솔스톤파트너스와 함께 성장하고 있는 기업과 수행 실적입니다.' }}
-  lnb={[['포트폴리오 기업', 'companies'], ['수행실적', 'track-record']]}>
+<Layout title="수행실적" active="portfolio"
+  sub={{ crumb: '수행실적', title: '수행<b>실적</b>', lead: '모아경영연구소가 함께한 기업과 수행한 프로젝트입니다.' }}
+  lnb={[['지원 기업', 'companies'], ['수행실적', 'track-record']]}>
   <div class="sub-sec" id="companies"><div class="wrap">
-    <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Companies</div><h2 class="h-sec">포트폴리오 <b>기업</b></h2></div></div>
+    <div class="sec-head"><div><div class="eyebrow"><span class="dash"></span>Companies</div><h2 class="h-sec">지원 <b>기업</b></h2></div></div>
     <div class="filters" data-filter-group=".pf-item"><button class="on" data-f="all">전체</button>{sectors.map((s) => <button data-f={s}>{s}</button>)}</div>
     <div class="grid g3">
       {portfolio.map((p) => (
@@ -21,7 +21,7 @@ const sorted = [...track].sort((a, b) => String(b.year).localeCompare(String(a.y
           <h3 style="margin-top:6px"><T v={p.name} /></h3>
           <p><T v={p.oneLineKo} /></p>
           <p style="font-size:13.5px;margin-top:14px;color:#8C97A8"><T v={p.supportKo} /></p>
-          {p.loi && <a class="more" href={p.loi} target="_blank" rel="noopener">협약서 · 의향서 보기</a>}
+          {p.loi && <a class="more" href={p.loi} target="_blank" rel="noopener">관련 문서 보기</a>}
           {p.url && <a class="more" href={p.url} target="_blank" rel="noopener">웹사이트</a>}
         </div>
       ))}

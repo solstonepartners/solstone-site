@@ -1,4 +1,4 @@
-# 솔스톤파트너스 홈페이지
+# 모아경영연구소 (MOA Business Lab) 홈페이지
 
 - 게이트웨이 `/` → 국문 `/ko/` · 영문 `/en/`
 - 사이트: Astro 정적 사이트 → GitHub Actions(`.github/workflows/deploy.yml`)가 저장소 변경 시 자동 빌드 → GitHub Pages로 배포
@@ -10,7 +10,7 @@
 | 관리 화면 메뉴 | 파일 |
 | --- | --- |
 | 활동 소식 · 공지 | `src/content/news/*.md` |
-| 포트폴리오 · 데모데이 · 공고 | `src/data/portfolio.json` · `demoday.json` · `announcements.json` |
+| 지원 기업 · 공고 | `src/data/portfolio.json` · `announcements.json` |
 | 리더십 · 전문위원 · 협력기관 | `src/data/leadership.json` · `experts.json` · `partners.json` |
 | 회사 정보 · 사업영역 · 연혁 · 실적 · 교육 · FAQ · 영문 문구 | `src/data/*.json` |
 | 사진 · 로고 · 문서 | `public/uploads/` |
